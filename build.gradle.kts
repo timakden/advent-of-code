@@ -46,7 +46,7 @@ tasks {
         useJUnitPlatform()
     }
     wrapper {
-        gradleVersion = "9.9.1"
+        gradleVersion = "9.9.3"
     }
 }
 
