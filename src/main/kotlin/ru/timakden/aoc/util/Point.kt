@@ -175,3 +175,22 @@ data class Point(val x: Int = 0, val y: Int = 0) {
         val UP_RIGHT = Point(1, 1)
     }
 }
+
+/**
+ * Checks whether the points in this list are the vertices of a square, in any order and regardless of rotation.
+ *
+ * Works by examining the six pairwise squared distances: a square has four equal sides and two equal
+ * diagonals, with each diagonal being twice the side (in squared terms). A rhombus fails the
+ * equal-diagonals check, a non-square rectangle fails the equal-sides check.
+ *
+ * @return true if the points form a square, false otherwise.
+ */
+fun List<Point>.isSquare(): Boolean {
+    if (size != 4 || toSet().size != 4) return false
+
+    fun distanceSq(p: Point, q: Point) = (p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y)
+
+    val distances = indices.flatMap { i -> (i + 1 until 4).map { j -> distanceSq(this[i], this[j]) } }.sorted()
+    val side = distances.first()
+    return side > 0 && distances.take(4).all { it == side } && distances[4] == distances[5] && distances[4] == 2 * side
+}

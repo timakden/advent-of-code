@@ -6,6 +6,7 @@ import io.kotest.datatest.withData
 import io.kotest.matchers.shouldBe
 import ru.timakden.aoc.year2026.Day01
 import ru.timakden.aoc.year2026.Day02
+import ru.timakden.aoc.year2026.Day03
 
 class AdventOfCode2026Spec : FunSpec({
     context("Year 2026") {
@@ -67,6 +68,217 @@ class AdventOfCode2026Spec : FunSpec({
                     )
                 ) { (input, expected) ->
                     Day02.part2(input) shouldBe expected
+                }
+            }
+        }
+
+        context("Day 3: Foggy Forest") {
+            context("Part One") {
+                withData(
+                    nameFn = { "input = ${it.a}, expected = ${it.b}" },
+                    ts = listOf(
+                        tuple(
+                            listOf(
+                                "#...#",
+                                ".....",
+                                ".....",
+                                ".....",
+                                "#...#"
+                            ),
+                            1
+                        ),
+                        tuple(
+                            listOf(
+                                ".#..#",
+                                ".....",
+                                ".....",
+                                ".#..#",
+                                "....."
+                            ),
+                            1
+                        ),
+                        tuple(
+                            listOf(
+                                ".....",
+                                ".....",
+                                ".##..",
+                                ".##..",
+                                "....."
+                            ),
+                            1
+                        ),
+                        tuple(
+                            listOf(
+                                "#.###",
+                                ".##.#",
+                                "##.##",
+                                ".#.#.",
+                                ".##.#"
+                            ),
+                            1
+                        ),
+                        tuple(
+                            listOf(
+                                "#..#",
+                                ".##.",
+                                ".##.",
+                                "#..#"
+                            ),
+                            2
+                        ),
+                        tuple(
+                            listOf(
+                                "#...#",
+                                ".....",
+                                "..#.#",
+                                ".....",
+                                "#.#.#"
+                            ),
+                            2
+                        ),
+                        tuple(
+                            listOf(
+                                "#...#..",
+                                ".......",
+                                "..#...#",
+                                ".......",
+                                "#...#..",
+                                ".......",
+                                "..#...#"
+                            ),
+                            2
+                        ),
+                        tuple(
+                            listOf(
+                                ".##..",
+                                ".##.#",
+                                ".....",
+                                "#.##.",
+                                "..##."
+                            ),
+                            2
+                        ),
+                        tuple(
+                            listOf(
+                                "#.#.#",
+                                ".....",
+                                "#.#.#",
+                                ".....",
+                                "#.#.#"
+                            ),
+                            5
+                        ),
+                        tuple(
+                            listOf(
+                                "#####",
+                                "#####",
+                                "#####",
+                                "#####",
+                                "#####"
+                            ),
+                            30
+                        )
+                    )
+                ) { (input, expected) ->
+                    Day03.part1(input) shouldBe expected
+                }
+            }
+
+            context("Part Two") {
+                withData(
+                    nameFn = { "input = ${it.a}, expected = ${it.b}" },
+                    ts = listOf(
+                        tuple(
+                            listOf(
+                                "#...#",
+                                ".....",
+                                ".....",
+                                ".....",
+                                "#...#"
+                            ),
+                            1
+                        ),
+                        tuple(
+                            listOf(
+                                ".#...",
+                                "....#",
+                                ".....",
+                                "#....",
+                                "...#."
+                            ),
+                            1
+                        ),
+                        tuple(
+                            listOf(
+                                "..#..",
+                                ".....",
+                                "#...#",
+                                ".....",
+                                "..#.."
+                            ),
+                            1
+                        ),
+                        tuple(
+                            listOf(
+                                "....#..",
+                                ".......",
+                                "#......",
+                                ".......",
+                                "......#",
+                                ".......",
+                                "..#...."
+                            ),
+                            1
+                        ),
+                        tuple(
+                            listOf(
+                                "#..#..#",
+                                ".......",
+                                ".......",
+                                "#..#..#",
+                                ".......",
+                                ".......",
+                                "#..#..#"
+                            ),
+                            6
+                        ),
+                        tuple(
+                            listOf(
+                                "..#....",
+                                "....#..",
+                                ".#....#",
+                                "...#...",
+                                "#....#.",
+                                "..#....",
+                                "....#.."
+                            ),
+                            6
+                        ),
+                        tuple(
+                            listOf(
+                                "#.###",
+                                ".##.#",
+                                "##.##",
+                                ".#.#.",
+                                ".##.#"
+                            ),
+                            5
+                        ),
+                        tuple(
+                            listOf(
+                                "#######",
+                                "#######",
+                                "#######",
+                                "#######",
+                                "#######",
+                                "#######",
+                                "#######"
+                            ),
+                            196
+                        )
+                    )
+                ) { (input, expected) ->
+                    Day03.part2(input) shouldBe expected
                 }
             }
         }

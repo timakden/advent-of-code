@@ -190,6 +190,22 @@ class AdventOfCodeUtilsSpec : FunSpec({
                     p1.distanceTo(p2) shouldBe expected
                 }
             }
+
+            context("isSquare") {
+                withData(
+                    nameFn = { "${it.a} isSquare = ${it.b}" },
+                    ts = listOf(
+                        tuple(listOf(Point(0, 0), Point(2, 0), Point(2, 2), Point(0, 2)), true),
+                        tuple(listOf(Point(1, -1), Point(2, 0), Point(1, 1), Point(0, 0)), true),
+                        tuple(listOf(Point(2, 2), Point(0, 0), Point(0, 2), Point(2, 0)), true),
+                        tuple(listOf(Point(0, 0), Point(2, 0), Point(2, 1), Point(0, 1)), false),
+                        tuple(listOf(Point(0, 0), Point(2, 1), Point(3, 3), Point(1, 2)), false),
+                        tuple(listOf(Point(0, 0), Point(2, 0), Point(2, 2), Point(2, 2)), false)
+                    )
+                ) { (points, expected) ->
+                    points.isSquare() shouldBe expected
+                }
+            }
         }
 
         context("Polygon") {
