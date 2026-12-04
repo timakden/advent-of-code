@@ -1,12 +1,12 @@
 [versions]
 arrow = "2.3.0.1"
 jetbrains-annotations = "26.1.0"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlin-coroutines = "1.11.0"
 kotlin-serialization = "1.13.0"
 kotest = "6.2.7"
 kotest-arrow = "2.0.0"
-google-ksp = "2.3.14"
+google-ksp = "2.3.15"
 
 [libraries]
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
