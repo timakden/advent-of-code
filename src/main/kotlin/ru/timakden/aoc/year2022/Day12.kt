@@ -113,10 +113,10 @@ object Day12 {
 
         unsettledNodes.add(source)
 
-        while (unsettledNodes.size != 0) {
+        while (unsettledNodes.isNotEmpty()) {
             val currentNode = lowestDistanceNode(unsettledNodes)
             unsettledNodes.remove(currentNode)
-            currentNode.adjacentNodes.forEach { (adjacentNode, edgeWeight) ->
+            currentNode.adjacentNodes.forEach { [adjacentNode, edgeWeight] ->
                 if (adjacentNode !in settledNodes) {
                     calculateMinimumDistance(adjacentNode, edgeWeight, currentNode)
                     unsettledNodes.add(adjacentNode)

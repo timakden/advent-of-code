@@ -21,7 +21,7 @@ object Day23 {
         var b = 0L
         var currentPosition = 0
 
-        while (currentPosition in 0..input.lastIndex) {
+        while (currentPosition in input.indices) {
             val instruction = input[currentPosition]
 
             when (instruction.take(3)) {

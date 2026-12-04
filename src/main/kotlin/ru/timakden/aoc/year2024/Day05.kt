@@ -75,7 +75,7 @@ object Day05 {
     }
 
     private fun List<String>.getRules() = this.subList(0, this.indexOf("")).map { rule ->
-        val (first, second) = rule.split("|").map { it.toInt() }
+        val [first, second] = rule.split("|").map { it.toInt() }
         first to second
     }
 

@@ -22,7 +22,7 @@ object Day03 {
 
     fun part2(input: List<String>): Int {
         var triangles = 0
-        (0..input.lastIndex step 3).forEach { i ->
+        (input.indices step 3).forEach { i ->
             val list = mutableListOf<List<String>>()
 
             (0..2).forEach { j -> list += "\\d+".toRegex().findAll(input[i + j]).map { it.value }.toList() }
@@ -35,7 +35,7 @@ object Day03 {
     }
 
     private fun isTrianglePossible(sides: List<String>): Boolean {
-        val (side1, side2, side3) = sides.map { it.toInt() }
+        val [side1, side2, side3] = sides.map { it.toInt() }
 
         return side1 + side2 > side3 && side1 + side3 > side2 && side2 + side3 > side1
     }

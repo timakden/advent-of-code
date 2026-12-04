@@ -71,7 +71,7 @@ object Day07 {
             } else if (line.isBlank()) {
                 // ignore
             } else {
-                val (size, name) = line.split(' ')
+                val [size, name] = line.split(' ')
                 current.children += File(name, size.toInt(), current)
             }
         }

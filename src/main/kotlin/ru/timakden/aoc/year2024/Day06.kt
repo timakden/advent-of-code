@@ -37,19 +37,17 @@ object Day06 {
     fun part2(input: List<String>): Int {
         val inputArray = input.map { it.toCharArray() }.toTypedArray()
         val startingPosition = inputArray.guardPosition()
-        val guardPath = inputArray.findGuardPath()
-
-        when (guardPath) {
+        when (val guardPath = inputArray.findGuardPath()) {
             is Either.Left -> throw guardPath.value
             is Either.Right -> {
                 val possibleObstructions = guardPath.value.distinct() - startingPosition
 
-                val count = possibleObstructions.count { possibleObstruction ->
-                    inputArray[possibleObstruction.y][possibleObstruction.x] = OBSTRUCTION
+                val count = possibleObstructions.count { (val x, val y) ->
+                    inputArray[y][x] = OBSTRUCTION
 
                     val newGuardPath = inputArray.findGuardPath()
 
-                    inputArray[possibleObstruction.y][possibleObstruction.x] = EMPTY
+                    inputArray[y][x] = EMPTY
 
                     when (newGuardPath) {
                         is Either.Right -> false
@@ -85,7 +83,6 @@ object Day06 {
                 LEFT -> currentPosition.copy(x = currentPosition.x - 1)
                 RIGHT -> currentPosition.copy(x = currentPosition.x + 1)
             }
-
 
             val cellValue = this.getOrNull(newPosition.y)?.getOrNull(newPosition.x)
 

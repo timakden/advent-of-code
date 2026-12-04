@@ -24,9 +24,9 @@ object Day09 {
 
         for (i in 0..<points.lastIndex) {
             for (j in (i + 1)..points.lastIndex) {
-                val a = points[i]
-                val b = points[j]
-                val area = (abs(a.x - b.x) + 1).toLong() * (abs(a.y - b.y) + 1).toLong()
+                (val x1 = x, val y1 = y) = points[i]
+                (val x2 = x, val y2 = y) = points[j]
+                val area = (abs(x1 - x2) + 1).toLong() * (abs(y1 - y2) + 1).toLong()
                 if (area > maxArea) maxArea = area
             }
         }
@@ -39,7 +39,7 @@ object Day09 {
     }
 
     private fun List<String>.points() = map { str ->
-        val (x, y) = str.split(',').map { it.toInt() }
+        val [x, y] = str.split(',').map { it.toInt() }
         Point(x, y)
     }
 }

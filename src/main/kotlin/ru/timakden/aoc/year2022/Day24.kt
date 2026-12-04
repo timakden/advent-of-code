@@ -80,7 +80,7 @@ object Day24 {
         goal: Vector,
         walls: MutableSet<Vector>,
         blizzards: MutableList<Pair<Vector, Char>>,
-        tiles: MutableSet<Vector>
+        tiles: MutableSet<Vector>,
     ): Int {
         var time = 0
         val players = mutableSetOf<Vector>()
@@ -118,7 +118,7 @@ object Day24 {
             }
 
             players.clear()
-            val sortedPlayers = newPlayers.sortedBy { p -> abs(p.x - goal.x) + abs(p.y + goal.y) }.toList()
+            val sortedPlayers = newPlayers.sortedBy { (val x, val y) -> abs(x - goal.x) + abs(y + goal.y) }.toList()
             for (i in sortedPlayers.indices) {
                 if (i >= 2000)
                     break

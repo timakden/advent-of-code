@@ -32,7 +32,7 @@ object Day05 {
         initialStacks.forEach { stacks.add(ArrayDeque(it)) }
 
         input.forEach { instruction ->
-            val (count, source, destination) = "\\d+".toRegex().findAll(instruction).toList().map { it.value.toInt() }
+            val [count, source, destination] = "\\d+".toRegex().findAll(instruction).toList().map { it.value.toInt() }
 
             repeat(count) {
                 val char = stacks[source - 1].removeLast()
@@ -48,7 +48,7 @@ object Day05 {
         initialStacks.forEach { stacks.add(ArrayDeque(it)) }
 
         input.forEach { instruction ->
-            val (count, source, destination) = "\\d+".toRegex().findAll(instruction).toList().map { it.value.toInt() }
+            val [count, source, destination] = "\\d+".toRegex().findAll(instruction).toList().map { it.value.toInt() }
 
             val chars = mutableListOf<Char>()
             repeat(count) {

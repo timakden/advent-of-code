@@ -23,14 +23,14 @@ object Day08 {
         var steps = 0
 
         val nodes = input.drop(2).associate { s ->
-            val (name, leftRight) = s.split(" = ")
-            val (left, right) = "\\w+".toRegex().findAll(leftRight).map { it.value }.toList()
+            val [name, leftRight] = s.split(" = ")
+            val [left, right] = "\\w+".toRegex().findAll(leftRight).map { it.value }.toList()
             name to (left to right)
         }
 
         while (currentNode != "ZZZ") {
             val direction = instructions.next()
-            val (left, right) = nodes[currentNode]!!
+            val [left, right] = nodes[currentNode]!!
             currentNode = if (direction == 'L') left else right
             steps++
         }
@@ -41,8 +41,8 @@ object Day08 {
         val instructions = instructionIterator(input.first())
 
         val nodes = input.drop(2).associate { s ->
-            val (name, leftRight) = s.split(" = ")
-            val (left, right) = "\\w+".toRegex().findAll(leftRight).map { it.value }.toList()
+            val [name, leftRight] = s.split(" = ")
+            val [left, right] = "\\w+".toRegex().findAll(leftRight).map { it.value }.toList()
             name to (left to right)
         }
 
@@ -52,7 +52,7 @@ object Day08 {
 
             while (!currentNode.endsWith("Z")) {
                 val direction = instructions.next()
-                val (left, right) = nodes[currentNode]!!
+                val [left, right] = nodes[currentNode]!!
                 currentNode = if (direction == 'L') left else right
                 s++
             }

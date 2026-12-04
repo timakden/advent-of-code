@@ -46,10 +46,10 @@ object Day16 {
 
         runBlocking {
             withContext(Dispatchers.Default) {
-                myPaths.forEach { path ->
+                myPaths.forEach { (val first, val second) ->
                     launch {
-                        getPathPermutations(startingSpace, valveOptions, distanceMap, 26, path.first).forEach {
-                            if (path.second + it.second > bestScore.get()) bestScore.set(path.second + it.second)
+                        getPathPermutations(startingSpace, valveOptions, distanceMap, 26, first).forEach {
+                            if (second + it.second > bestScore.get()) bestScore.set(second + it.second)
                         }
                     }
                 }
@@ -142,7 +142,7 @@ object Day16 {
 
         companion object {
             fun from(line: String): Space {
-                val (part1, part2) = line.split(';')
+                val [part1, part2] = line.split(';')
                 val name = part1.split(' ')[1]
                 val rate = part1.split('=')[1].toInt()
                 val connections = part2.split("valves", "valve")[1].split(',').map { it.trim() }

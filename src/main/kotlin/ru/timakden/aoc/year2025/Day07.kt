@@ -41,7 +41,7 @@ object Day07 {
         var beamColumns = mapOf(tachyonManifold[0].indexOf('S') to 1L)
         for (i in 1..<tachyonManifold.size) {
             val nextBeamColumns = hashMapOf<Int, Long>()
-            for ((j, t) in beamColumns) {
+            for ([j, t] in beamColumns) {
                 if (tachyonManifold[i][j] == '^') {
                     nextBeamColumns[j - 1] = nextBeamColumns.getOrDefault(j - 1, 0) + t
                     nextBeamColumns[j + 1] = nextBeamColumns.getOrDefault(j + 1, 0) + t

@@ -42,9 +42,8 @@ object Day16 {
         val aunts = input.map { inputString ->
             val compounds = regex.findAll(inputString).map { it.value }
             val name = compounds.first()
-            val compoundsMap = compounds.tail()
-                .map { compound -> compound.split(": ").let { it.first() to it.last().toInt() } }
-                .toMap()
+            val compoundsMap =
+                compounds.tail().associate { compound -> compound.split(": ").let { it.first() to it.last().toInt() } }
 
             Aunt(name, compoundsMap)
         }

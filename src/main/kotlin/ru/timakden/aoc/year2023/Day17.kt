@@ -41,8 +41,8 @@ object Day17 {
                 val newPosition = state.position + dir
                 val movesSoFar = if (dir == state.dir) state.sameDirMoves + 1 else 1
 
-                val (a, b) = newPosition
-                if (a !in grid.indices || b !in grid[0].indices) continue
+                val (x, y) = newPosition
+                if (x !in grid.indices || y !in grid[0].indices) continue
                 if (movesSoFar > maxMoves) continue
                 if (dir.x * -1 == state.dir.x && dir.y * -1 == state.dir.y) continue
                 if (dir != state.dir && state.sameDirMoves < minMoves) continue
@@ -62,7 +62,7 @@ object Day17 {
         val bestDistance = dijkstra(startingPoints, neighbors) { _, nextNode ->
             grid[nextNode.position.x][nextNode.position.y].toUInt()
         }
-        val result = bestDistance.filter { (k, _) -> k.position == Point(grid.indices.last, grid[0].indices.last) }
-        return result.filterKeys { it.sameDirMoves in minMoves..maxMoves }.minOf { (_, value) -> value }
+        val result = bestDistance.filter { [k, _] -> k.position == Point(grid.indices.last, grid[0].indices.last) }
+        return result.filterKeys { it.sameDirMoves in minMoves..maxMoves }.minOf { [_, value] -> value }
     }
 }

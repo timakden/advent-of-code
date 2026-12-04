@@ -19,21 +19,21 @@ object Day06 {
     fun part1(input: List<String>): Int {
         val times = Regex("\\d+").findAll(input[0]).map { it.value.toLong() }.toList()
         val recordDistances = Regex("\\d+").findAll(input[1]).map { it.value.toLong() }.toList()
-        val races = times.zip(recordDistances).map { (time, recordDistance) -> Race(time, recordDistance) }
+        val races = times.zip(recordDistances).map { [time, recordDistance] -> Race(time, recordDistance) }
 
-        return races.map { race ->
+        return races.map { (val time, val recordDistance) ->
             var waysToWin = 0
-            for (holdingTime in 1..<race.time) {
-                val boatDistance = (race.time - holdingTime) * holdingTime
-                if (boatDistance > race.recordDistance) waysToWin++
+            for (holdingTime in 1..<time) {
+                val boatDistance = (time - holdingTime) * holdingTime
+                if (boatDistance > recordDistance) waysToWin++
             }
             waysToWin
         }.fold(1) { acc, i -> acc * i }
     }
 
     fun part2(input: List<String>): Int {
-        val time = Regex("\\d+").findAll(input[0]).map { it.value }.joinToString("").toLong()
-        val recordDistance = Regex("\\d+").findAll(input[1]).map { it.value }.joinToString("").toLong()
+        val time = Regex("\\d+").findAll(input[0]).joinToString("") { it.value }.toLong()
+        val recordDistance = Regex("\\d+").findAll(input[1]).joinToString("") { it.value }.toLong()
         val race = Race(time, recordDistance)
         var waysToWin = 0
 

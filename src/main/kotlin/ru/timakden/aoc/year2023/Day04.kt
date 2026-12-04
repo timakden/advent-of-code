@@ -37,7 +37,7 @@ object Day04 {
             cardNumber to card.getWinningNumbersCount()
         }
 
-        cardToWinningNumbersCount.forEach { (cardNumber, winningNumbersCount) ->
+        cardToWinningNumbersCount.forEach { [cardNumber, winningNumbersCount] ->
             repeat(winningNumbersCount) {
                 cardToTotalCount[cardNumber + it + 1] =
                     checkNotNull(cardToTotalCount[cardNumber + it + 1]) + checkNotNull(cardToTotalCount[cardNumber])
@@ -49,7 +49,7 @@ object Day04 {
 
     private fun String.getWinningNumbersCount(): Int {
         val digits = "\\d+".toRegex()
-        val (cardNumbers, winningNumbers) = this.substringAfter(":")
+        val [cardNumbers, winningNumbers] = this.substringAfter(":")
             .split("|")
             .map { s -> digits.findAll(s).map { it.value.toInt() }.toList() }
 

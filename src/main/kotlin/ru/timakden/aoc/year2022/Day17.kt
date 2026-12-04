@@ -42,7 +42,7 @@ object Day17 {
         val shapes = shapeIterator()
         val occupied = hashSetOf<Point>()
         val diffs = StringBuilder()
-        for (i in 0..<lastShape) {
+        for (_ in 0..<lastShape) {
             val currentTop = occupied.top
             var cur = shapes.next().relTo(currentTop).tryMove(occupied, Point(2, 0))
             while (true) {
@@ -58,7 +58,7 @@ object Day17 {
                             it == diffs.takeLast(periodicSequenceSearchLength)
                         }
                         if (repetitions > 1) {
-                            val (start, period) = diffs.asSequence().withIndex().windowed(periodicSequenceSearchLength)
+                            val [start, period] = diffs.asSequence().withIndex().windowed(periodicSequenceSearchLength)
                                 .map {
                                     val foundIndex = diffs.indexOf(
                                         it.map(IndexedValue<Char>::value).joinToString(""),
@@ -112,7 +112,7 @@ object Day17 {
         get() = if (isEmpty()) -1 else maxOf(Point::y)
 
     data class Shape(val points: List<Point>) {
-        constructor(vararg points: Int) : this(points.asSequence().chunked(2) { (a, b) -> Point(a, b) }.toList())
+        constructor(vararg points: Int) : this(points.asSequence().chunked(2) { [a, b] -> Point(a, b) }.toList())
 
         fun relTo(currentTop: Int) = Shape(points.map { it.copy(y = currentTop + it.y + 4) })
 

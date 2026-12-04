@@ -71,8 +71,8 @@ object Day14 {
             repeat(columns) { columnIndex ->
                 val column = platform.map { it[columnIndex] }.toCharArray()
                 tilt(column, direction)
-                for (rowIndex in 0..platform.lastIndex) {
-                    platform[rowIndex][columnIndex] = column[rowIndex]
+                for ([rowIndex, element] in platform.withIndex()) {
+                    element[columnIndex] = column[rowIndex]
                 }
             }
         } else {

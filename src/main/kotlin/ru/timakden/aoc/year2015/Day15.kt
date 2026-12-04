@@ -36,19 +36,19 @@ object Day15 {
                     for (l in 1..100 - i - j - k) {
                         if (i + j + k + l == 100) {
                             capacity = ingredients.map { it.capacity }
-                                .zip(listOf(i, j, k, l)).sumOf { it.first * it.second }
+                                .zip(listOf(i, j, k, l)).sumOf { (val first, val second) -> first * second }
 
                             durability = ingredients.map { it.durability }
-                                .zip(listOf(i, j, k, l)).sumOf { it.first * it.second }
+                                .zip(listOf(i, j, k, l)).sumOf { (val first, val second) -> first * second }
 
                             flavor = ingredients.map { it.flavor }
-                                .zip(listOf(i, j, k, l)).sumOf { it.first * it.second }
+                                .zip(listOf(i, j, k, l)).sumOf { (val first, val second) -> first * second }
 
                             texture = ingredients.map { it.texture }
-                                .zip(listOf(i, j, k, l)).sumOf { it.first * it.second }
+                                .zip(listOf(i, j, k, l)).sumOf { (val first, val second) -> first * second }
 
                             calories = ingredients.map { it.calories }
-                                .zip(listOf(i, j, k, l)).sumOf { it.first * it.second }
+                                .zip(listOf(i, j, k, l)).sumOf { (val first, val second) -> first * second }
 
 
                             total = if (listOf(capacity, durability, flavor, texture).all { it > 0 })

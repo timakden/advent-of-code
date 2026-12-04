@@ -19,22 +19,22 @@ object Day07 {
 
     fun part1(input: List<String>): Int {
         return input.map { s ->
-            val (hand, bid) = s.split(" ")
+            val [hand, bid] = s.split(" ")
             HandP1(hand) to bid.toInt()
         }.sortedWith { h1, h2 ->
             h1.first.compareTo(h2.first)
-        }.mapIndexed { index, (_, bid) ->
+        }.mapIndexed { index, [_, bid] ->
             bid * (index + 1)
         }.sum()
     }
 
     fun part2(input: List<String>): Int {
         return input.map { s ->
-            val (hand, bid) = s.split(" ")
+            val [hand, bid] = s.split(" ")
             HandP2(hand) to bid.toInt()
         }.sortedWith { h1, h2 ->
             h1.first.compareTo(h2.first)
-        }.mapIndexed { index, (_, bid) ->
+        }.mapIndexed { index, [_, bid] ->
             bid * (index + 1)
         }.sum()
     }
@@ -54,8 +54,8 @@ object Day07 {
 
         override fun compareTo(other: HandP1): Int {
             if (type.ordinal == other.type.ordinal) {
-                for (i in 0..hand.lastIndex) {
-                    val thisLabel = hand[i]
+                for ([i, element] in hand.withIndex()) {
+                    val thisLabel = element
                     val otherLabel = other.hand[i]
                     val compareResult = labelComparator.compare(thisLabel, otherLabel)
                     if (compareResult != 0) return compareResult
@@ -114,8 +114,8 @@ object Day07 {
 
         override fun compareTo(other: HandP2): Int {
             if (type.ordinal == other.type.ordinal) {
-                for (i in 0..hand.lastIndex) {
-                    val thisLabel = hand[i]
+                for ([i, element] in hand.withIndex()) {
+                    val thisLabel = element
                     val otherLabel = other.hand[i]
                     val compareResult = labelComparator.compare(thisLabel, otherLabel)
                     if (compareResult != 0) return compareResult

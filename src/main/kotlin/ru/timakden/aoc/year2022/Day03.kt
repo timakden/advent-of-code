@@ -17,13 +17,13 @@ object Day03 {
     }
 
     fun part1(input: List<String>) = input.sumOf { s ->
-        val (firstCompartment, secondCompartment) = s.chunked(s.length / 2).map { it.toSet() }
+        val [firstCompartment, secondCompartment] = s.chunked(s.length / 2).map { it.toSet() }
         val sameItems = firstCompartment intersect secondCompartment
         sameItems.sumOf { priorities[it] ?: 0 }
     }
 
     fun part2(input: List<String>) = input.chunked(3).sumOf { s ->
-        val (first, second, third) = s.map { it.toSet() }
+        val [first, second, third] = s.map { it.toSet() }
         val sameItems = first intersect second intersect third
         sameItems.sumOf { c -> priorities[c] ?: 0 }
     }

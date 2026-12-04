@@ -48,12 +48,12 @@ object Day08 {
 
     private fun rotateColumn(screen: Array<CharArray>, column: Int, pixels: Int) {
         var columnStr = ""
-        (0..screen.lastIndex).forEach { columnStr += screen[it][column] }
+        screen.indices.forEach { columnStr += screen[it][column] }
 
         var array = columnStr.toCharArray()
         repeat(pixels) { array = shift(array) }
 
-        (0..screen.lastIndex).forEach { screen[it][column] = array[it] }
+        screen.indices.forEach { screen[it][column] = array[it] }
     }
 
     private fun shift(array: CharArray): CharArray {

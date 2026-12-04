@@ -59,7 +59,7 @@ object Day21 {
                 else {
                     val operation = line.substringAfter(": ")
                     if (name == "root") {
-                        val (left, _, right) = operation.split(' ')
+                        val [left, _, right] = operation.split(' ')
                         nameToOperation[name] = "$left = $right"
                     } else nameToOperation[name] = operation
                 }
@@ -69,8 +69,8 @@ object Day21 {
         while (nameToOperation.isNotEmpty()) {
             val iterator = nameToOperation.iterator()
             while (iterator.hasNext()) {
-                val (name, operation) = iterator.next()
-                val (left, operand, right) = operation.split(' ')
+                val [name, operation] = iterator.next()
+                val [left, operand, right] = operation.split(' ')
                 if (operand == "=") {
                     if (left in nameToNumber) {
                         nameToNumber[right] = checkNotNull(nameToNumber[left])

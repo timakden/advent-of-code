@@ -18,7 +18,7 @@ object Day13 {
 
     fun part1(input: List<String>): Int {
         var pairIndex = 0
-        return (0..input.lastIndex step 3).map { i ->
+        return (input.indices step 3).map { i ->
             val list1 = buildList(input[i])
             val list2 = buildList(input[i + 1])
             pairIndex++
@@ -75,8 +75,8 @@ object Day13 {
     private fun compare(left: Any, right: Any): Int {
         if (left is Int && right is Int) return left.compareTo(right)
 
-        val leftIterator = (if (left is List<*>) left else listOf(left)).iterator()
-        val rightIterator = (if (right is List<*>) right else listOf(right)).iterator()
+        val leftIterator = (left as? List<*> ?: listOf(left)).iterator()
+        val rightIterator = (right as? List<*> ?: listOf(right)).iterator()
 
         while (true) {
             val hasLeft = leftIterator.hasNext()

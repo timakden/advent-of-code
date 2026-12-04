@@ -75,7 +75,7 @@ object Day05 {
             }
 
             if (digits.containsMatchIn(s)) {
-                val (destinationStart, sourceStart, length) = s.split(" ").map { it.toLong() }
+                val [destinationStart, sourceStart, length] = s.split(" ").map { it.toLong() }
                 val destinationRange = Range(destinationStart, destinationStart + length - 1)
                 val sourceRange = Range(sourceStart, sourceStart + length - 1)
                 currentMap[sourceRange] = destinationRange
@@ -111,7 +111,7 @@ object Day05 {
         for (s in input) {
             if (s.startsWith("seeds:")) {
                 val seeds = s.substringAfter("seeds: ").split(" ").map { it.toLong() }
-                for (i in 0..seeds.lastIndex step 2) {
+                for (i in seeds.indices step 2) {
                     seedRanges += Range(seeds[i], seeds[i] + seeds[i + 1] - 1)
                 }
                 continue
@@ -155,7 +155,7 @@ object Day05 {
             }
 
             if (digits.containsMatchIn(s)) {
-                val (destinationStart, sourceStart, length) = s.split(" ").map { it.toLong() }
+                val [destinationStart, sourceStart, length] = s.split(" ").map { it.toLong() }
                 val destinationRange = Range(destinationStart, destinationStart + length - 1)
                 val sourceRange = Range(sourceStart, sourceStart + length - 1)
                 currentMap[sourceRange] = destinationRange
@@ -180,8 +180,11 @@ object Day05 {
     private data class Range(val first: Long, val last: Long)
 
     private fun getDestination(source: Long, map: Map<Range, Range>): Long {
-        return map.filterKeys { source >= it.first && source <= it.last }.map { it.key to it.value }.singleOrNull()
-            ?.let { (sourceRange, destinationRange) ->
+        return map
+            .filterKeys { (val first, val last) -> source in first..last }
+            .map { it.key to it.value }
+            .singleOrNull()
+            ?.let { [sourceRange, destinationRange] ->
                 destinationRange.first + (source - sourceRange.first)
             } ?: source
     }
@@ -206,7 +209,7 @@ object Day05 {
         var currentRange = source
         val additionalRanges = mutableListOf<Range>()
 
-        ranges.forEach { (sourceRange, _) ->
+        ranges.forEach { [sourceRange, _] ->
             if (currentRange.first < sourceRange.first) {
                 additionalRanges += Range(currentRange.first, sourceRange.first - 1)
                 currentRange = Range(sourceRange.last + 1, currentRange.last)

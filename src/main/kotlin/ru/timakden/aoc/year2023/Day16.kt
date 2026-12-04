@@ -64,12 +64,10 @@ object Day16 {
         point: Point,
         direction: Direction,
         grid: Array<CharArray>,
-        visited: MutableSet<Pair<Direction, Point>>
+        visited: MutableSet<Pair<Direction, Point>>,
     ): Set<Pair<Direction, Point>> {
         val gridTraverser =
-            DeepRecursiveFunction<Pair<Direction, Point>, Set<Pair<Direction, Point>>> { data ->
-                val p = data.second
-                val d = data.first
+            DeepRecursiveFunction<Pair<Direction, Point>, Set<Pair<Direction, Point>>> { (val d = first, val p = second) ->
 
                 when (grid[p.y][p.x]) {
                     '\\' -> {
@@ -79,7 +77,7 @@ object Day16 {
                             RIGHT -> DOWN to (p + Point(0, 1))
                             UP -> LEFT to (p + Point(-1, 0))
                         }
-                        val (nextDirection, nextPoint) = nextVisited
+                        val [nextDirection, nextPoint] = nextVisited
 
                         if (nextPoint.isValid(grid) && nextVisited !in visited) {
                             visited += nextVisited
@@ -96,7 +94,7 @@ object Day16 {
                             RIGHT -> UP to (p + Point(0, -1))
                             UP -> RIGHT to (p + Point(1, 0))
                         }
-                        val (nextDirection, nextPoint) = nextVisited
+                        val [nextDirection, nextPoint] = nextVisited
 
                         if (nextPoint.isValid(grid) && nextVisited !in visited) {
                             visited += nextVisited

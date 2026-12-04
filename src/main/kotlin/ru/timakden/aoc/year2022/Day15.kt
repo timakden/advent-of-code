@@ -39,8 +39,8 @@ object Day15 {
     }
 
     fun part2(input: List<String>, maxCoordinate: Int): Long {
-        val notCoveredCell = checkNotNull(notCoveredCell(input, maxCoordinate))
-        return notCoveredCell.x.toLong() * 4000000 + notCoveredCell.y.toLong()
+        (val x, val y) = checkNotNull(notCoveredCell(input, maxCoordinate))
+        return x.toLong() * 4000000 + y.toLong()
     }
 
     class Sensor(val point: Point, val beacon: Point) {
@@ -64,7 +64,7 @@ object Day15 {
             sensorMap.values.filter { it.point.y == row && it.point.x >= minColumn && it.point.x <= maxColumn }
 
         fun beaconsOnRow(row: Int, minColumn: Int, maxColumn: Int) =
-            beacons.filter { it.y == row && it.x >= minColumn && it.x <= maxColumn }
+            beacons.filter { (val x, val y) -> y == row && x >= minColumn && x <= maxColumn }
 
         init {
             val regex = "-?\\d+".toRegex()
@@ -83,8 +83,8 @@ object Day15 {
             while (currentCell.x <= maxCoordinate) {
                 val coveredBySensor = sensors.coveredBySensor(currentCell)
                 if (coveredBySensor != null) {
-                    val cell = coveredBySensor.maxColumnCovered(currentCell.y)
-                    currentCell = Point((cell.x + 1), cell.y)
+                    (val x, val y) = coveredBySensor.maxColumnCovered(currentCell.y)
+                    currentCell = Point((x + 1), y)
                 } else return currentCell
             }
         }

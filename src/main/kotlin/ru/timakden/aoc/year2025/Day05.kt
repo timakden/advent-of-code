@@ -22,7 +22,7 @@ object Day05 {
         input.forEach { line ->
             if (line.isNotBlank()) {
                 if (line.contains('-')) {
-                    val (first, second) = line.split('-')
+                    val [first, second] = line.split('-')
                     ranges += first.toLong()..second.toLong()
                 } else {
                     ingredients += line.toLong()
@@ -37,7 +37,7 @@ object Day05 {
         val ranges = mutableListOf<LongRange>()
         input.forEach { line ->
             if (line.isNotBlank() && line.contains('-')) {
-                val (first, second) = line.split('-')
+                val [first, second] = line.split('-')
                 ranges += first.toLong()..second.toLong()
             }
         }

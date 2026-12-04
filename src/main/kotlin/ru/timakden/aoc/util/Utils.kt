@@ -85,14 +85,14 @@ fun <T> dijkstra(
     for (start in startingPoints) boundary += State(start, 0u)
 
     while (boundary.isNotEmpty()) {
-        val (currentNode, currentDistance) = boundary.poll()
-        if (currentNode in bestDistance) continue
+        val (node, distance) = boundary.poll()
+        if (node in bestDistance) continue
 
-        bestDistance[currentNode] = currentDistance
+        bestDistance[node] = distance
 
-        for (nextNode in neighbors(currentNode))
+        for (nextNode in neighbors(node))
             if (nextNode !in bestDistance)
-                boundary += State(nextNode, currentDistance + distanceBetween(currentNode, nextNode))
+                boundary += State(nextNode, distance + distanceBetween(node, nextNode))
     }
 
     return bestDistance

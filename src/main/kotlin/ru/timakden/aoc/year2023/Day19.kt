@@ -165,7 +165,7 @@ object Day19 {
             fun fromString(input: String): Part {
                 val regex = Regex("""\{x=(\d+),m=(\d+),a=(\d+),s=(\d+)}""")
                 val matchResult = regex.find(input)
-                val (x, m, a, s) = matchResult!!.destructured
+                val [x, m, a, s] = matchResult!!.destructured
                 val ratings = mapOf(
                     'x' to x.toInt(),
                     'm' to m.toInt(),

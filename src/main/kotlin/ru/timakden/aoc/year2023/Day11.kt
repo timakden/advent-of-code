@@ -40,7 +40,7 @@ object Day11 {
 
     private fun getEmptyColumnIndices(input: List<String>): List<Int> {
         val indices = mutableListOf<Int>()
-        for (i in 0..input.first().lastIndex) {
+        for (i in input.first().indices) {
             if (input.all { it[i] == '.' }) indices += i
         }
         return indices

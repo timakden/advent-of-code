@@ -28,7 +28,7 @@ object Day03 {
                 if (map[i][j] == '#') {
                     var delta = 1
                     while (delta <= lastIndex) {
-                        runCatching {
+                        val _ = runCatching {
                             if (map[i + delta][j] == '#' &&
                                 map[i][j + delta] == '#' &&
                                 map[i + delta][j + delta] == '#'
@@ -57,8 +57,8 @@ object Day03 {
             for (q in points) {
                 if (p == q) continue
 
-                val side = q - p
-                val rotatedSide = Point(-side.y, side.x)
+                (val x, val y) = q - p
+                val rotatedSide = Point(-y, x)
                 val corner1 = p + rotatedSide
                 val corner2 = q + rotatedSide
 

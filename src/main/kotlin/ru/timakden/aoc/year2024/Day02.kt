@@ -39,7 +39,7 @@ object Day02 {
 
     private fun List<Int>.isSafe() = (this.isIncreasing() || this.isDecreasing()) && this.hasValidDifference()
 
-    private fun List<Int>.isSafeWithoutOneLevel() = this.isSafe() || (0..this.lastIndex).any { index ->
+    private fun List<Int>.isSafeWithoutOneLevel() = this.isSafe() || indices.any { index ->
         filterIndexed { i, _ -> i != index }.isSafe()
     }
 }

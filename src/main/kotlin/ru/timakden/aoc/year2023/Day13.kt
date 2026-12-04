@@ -30,7 +30,7 @@ object Day13 {
     private fun findHorizontalMirror(pattern: List<String>, goalTotal: Int): Int? =
         (0 until pattern.lastIndex).firstNotNullOfOrNull { start ->
             if (createMirrorRanges(start, pattern.lastIndex)
-                    .sumOf { (up, down) ->
+                    .sumOf { [up, down] ->
                         pattern[up] diff pattern[down]
                     } == goalTotal
             ) (start + 1) * 100
@@ -40,7 +40,7 @@ object Day13 {
     private fun findVerticalMirror(pattern: List<String>, goalTotal: Int): Int? =
         (0 until pattern.first().lastIndex).firstNotNullOfOrNull { start ->
             if (createMirrorRanges(start, pattern.first().lastIndex)
-                    .sumOf { (left, right) ->
+                    .sumOf { [left, right] ->
                         pattern.columnToString(left) diff pattern.columnToString(right)
                     } == goalTotal
             ) start + 1

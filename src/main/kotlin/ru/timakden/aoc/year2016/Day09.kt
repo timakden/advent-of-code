@@ -31,7 +31,7 @@ object Day09 {
         return if (input.first() == '(') {
             val markerIndex = input.indexOf(')')
             val marker = input.substring(1, markerIndex)
-            val (length, times) = "\\d+".toRegex().findAll(marker).map { it.value }.map { it.toInt() }.toList()
+            val [length, times] = "\\d+".toRegex().findAll(marker).map { it.value }.map { it.toInt() }.toList()
             part2(
                 input.substring(markerIndex + length + 1),
                 count + times * part2(input.substring(markerIndex + 1, markerIndex + length + 1))

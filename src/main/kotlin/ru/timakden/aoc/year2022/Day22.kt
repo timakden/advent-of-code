@@ -27,7 +27,7 @@ object Day22 {
             when (it) {
                 "L" -> map.turnCounterclockwise()
                 "R" -> map.turnClockwise()
-                else -> for (i in 0..<it.toInt()) if (!map.move()) break
+                else -> for (_ in 0..<it.toInt()) if (!map.move()) break
             }
         }
         return map.password
@@ -40,7 +40,7 @@ object Day22 {
             when (it) {
                 "L" -> map.turnCounterclockwise()
                 "R" -> map.turnClockwise()
-                else -> for (i in 0..<it.toInt()) if (!map.moveCube()) break
+                else -> for (_ in 0..<it.toInt()) if (!map.moveCube()) break
             }
         }
         return map.password
@@ -241,7 +241,7 @@ object Day22 {
         }
 
         fun moveCube(): Boolean {
-            val (nextPosition, nextFacing) = nextPositionCube()
+            val [nextPosition, nextFacing] = nextPositionCube()
             if (map[nextPosition.y][nextPosition.x] == '.') {
                 position = nextPosition
                 facing = nextFacing
@@ -263,13 +263,15 @@ object Day22 {
             fun Point.toSide(): Side {
                 val row = this.y
                 val column = this.x
-                return if (row in 0..49 && column in 50..99) A
-                else if (row in 0..49 && column in 100..149) B
-                else if (row in 50..99 && column in 50..99) C
-                else if (row in 100..149 && column in 50..99) D
-                else if (row in 100..149 && column in 0..49) E
-                else if (row in 150..199 && column in 0..49) F
-                else error("Invalid position $this")
+                return when (row) {
+                    in 0..49 if column in 50..99 -> A
+                    in 0..49 if column in 100..149 -> B
+                    in 50..99 if column in 50..99 -> C
+                    in 100..149 if column in 50..99 -> D
+                    in 100..149 if column in 0..49 -> E
+                    in 150..199 if column in 0..49 -> F
+                    else -> error("Invalid position $this")
+                }
             }
         }
     }

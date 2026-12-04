@@ -17,19 +17,19 @@ object Day12 {
     }
 
     fun part1(input: List<String>) =
-        input.map { parseRow(it) }.sumOf { (springs, damagedSprings) ->
+        input.map { parseRow(it) }.sumOf { [springs, damagedSprings] ->
             countArrangements(springs, damagedSprings)
         }
 
     fun part2(input: List<String>) =
-        input.map { parseRow(it) }.map { unfold(it) }.sumOf { (springs, damagedSprings) ->
+        input.map { parseRow(it) }.map { unfold(it) }.sumOf { [springs, damagedSprings] ->
             countArrangements(springs, damagedSprings)
         }
 
     private fun countArrangements(
         springs: String,
         damagedSprings: List<Int>,
-        cache: MutableMap<Pair<String, List<Int>>, Long> = mutableMapOf()
+        cache: MutableMap<Pair<String, List<Int>>, Long> = mutableMapOf(),
     ): Long {
         val key = springs to damagedSprings
 
@@ -68,7 +68,7 @@ object Day12 {
         (0..4).joinToString("?") { input.first } to (0..4).flatMap { input.second }
 
     private fun parseRow(input: String): Pair<String, List<Int>> {
-        val (springs, damagedSprings) = input.split(" ")
+        val [springs, damagedSprings] = input.split(" ")
         return springs to damagedSprings.split(",").map { it.toInt() }
     }
 }

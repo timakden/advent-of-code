@@ -31,7 +31,7 @@ object Day18 {
 
     private fun generateWorld(input: List<String>): VoxelWorld {
         val w = input.map { line ->
-            val (x, y, z) = line.split(',').map { it.toInt() }
+            val [x, y, z] = line.split(',').map { it.toInt() }
             Voxel(x, y, z)
         }.associateWith { true }.let { VoxelWorld().apply { voxels.putAll(it) } }
         for (x in w.voxels.keys.minOf(Voxel::x)..w.voxels.keys.maxOf(Voxel::x)) {
@@ -85,11 +85,11 @@ object Day18 {
 
         val solidVoxels
             get() = voxels
-                .filter { (_, solid) -> solid }
-                .map { (voxel, _) -> voxel }
+                .filter { [_, solid] -> solid }
+                .map { [voxel, _] -> voxel }
         private val hollowVoxels
             get() = voxels
-                .filter { (_, solid) -> !solid }
-                .map { (voxel, _) -> voxel }
+                .filter { [_, solid] -> !solid }
+                .map { [voxel, _] -> voxel }
     }
 }

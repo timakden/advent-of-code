@@ -27,7 +27,7 @@ object Day10 {
             }
         }.toMap()
 
-        tiles.forEach { (point, tile) ->
+        tiles.forEach { [point, tile] ->
             when (tile.symbol) {
                 '|' -> tile.connectedTiles = listOfNotNull(
                     tiles[Point(point.x, point.y - 1)],
@@ -93,7 +93,7 @@ object Day10 {
             }
         }.toMap()
 
-        tiles.forEach { (point, tile) ->
+        tiles.forEach { [point, tile] ->
             when (tile.symbol) {
                 '|' -> tile.connectedTiles = listOfNotNull(
                     tiles[Point(point.x, point.y - 1)],

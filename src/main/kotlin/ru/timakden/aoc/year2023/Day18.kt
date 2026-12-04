@@ -22,12 +22,12 @@ object Day18 {
         var currentPoint = Point(0, 0)
         val trench = mutableListOf(currentPoint)
         input.forEach { s ->
-            val digPlan = DigPlan.fromString(s)
-            currentPoint = when (digPlan.direction) {
-                'R' -> currentPoint.moveRight(digPlan.meters)
-                'D' -> currentPoint.moveDown(digPlan.meters)
-                'L' -> currentPoint.moveLeft(digPlan.meters)
-                'U' -> currentPoint.moveUp(digPlan.meters)
+            (val direction, val meters) = DigPlan.fromString(s)
+            currentPoint = when (direction) {
+                'R' -> currentPoint.moveRight(meters)
+                'D' -> currentPoint.moveDown(meters)
+                'L' -> currentPoint.moveLeft(meters)
+                'U' -> currentPoint.moveUp(meters)
                 else -> currentPoint
             }
             trench += currentPoint
@@ -38,7 +38,6 @@ object Day18 {
         return (polygon.area + polygon.perimeter / 2 + 1).toLong()
     }
 
-    @OptIn(ExperimentalStdlibApi::class)
     fun part2(input: List<String>): Long {
         var currentPoint = Point(0, 0)
         val trench = mutableListOf(currentPoint)

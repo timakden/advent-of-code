@@ -37,8 +37,8 @@ object Day15 {
             }
         }
 
-        return boxes.entries.sumOf { (boxIdx, lenses) ->
-            lenses.foldIndexed(0) { lensIdx, acc, (label, focalLength) ->
+        return boxes.entries.sumOf { [boxIdx, lenses] ->
+            lenses.foldIndexed(0) { lensIdx, acc, [_, focalLength] ->
                 acc + ((boxIdx + 1) * (lensIdx + 1) * focalLength)
             }
         }

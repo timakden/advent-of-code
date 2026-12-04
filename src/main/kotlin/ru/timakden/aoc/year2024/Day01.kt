@@ -20,7 +20,7 @@ object Day01 {
     fun part1(input: List<String>): Int {
         val leftList = input.map { line -> line.split("   ").map { it.toInt() }[0] }.sorted()
         val rightList = input.map { line -> line.split("   ").map { it.toInt() }[1] }.sorted()
-        return leftList.zip(rightList).sumOf { (left, right) -> abs(left - right) }
+        return leftList.zip(rightList).sumOf { [left, right] -> abs(left - right) }
     }
 
     fun part2(input: List<String>): Int {

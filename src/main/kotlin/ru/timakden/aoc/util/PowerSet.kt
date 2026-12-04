@@ -69,7 +69,7 @@ class PowerSet<E>(private val set: Set<E>) : AbstractSet<Set<E>>() {
     }
 
     private fun initializeMap() {
-        for ((mapId, c) in set.withIndex()) {
+        for ([mapId, c] in set.withIndex()) {
             map[c] = mapId
             reverseMap.add(c)
         }

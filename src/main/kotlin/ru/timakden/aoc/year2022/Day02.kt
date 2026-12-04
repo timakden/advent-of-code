@@ -22,7 +22,7 @@ object Day02 {
 
     fun part1(input: List<String>): Int {
         return input.sumOf { round ->
-            val (opponent, player) = round.split("\\s+".toRegex()).let { it.first().toShape() to it.last().toShape() }
+            val [opponent, player] = round.split("\\s+".toRegex()).let { it.first().toShape() to it.last().toShape() }
 
             player.score + when {
                 opponent == player -> DRAW.score
@@ -34,7 +34,7 @@ object Day02 {
 
     fun part2(input: List<String>): Int {
         return input.sumOf { round ->
-            val (opponent, player) = round.split("\\s+".toRegex()).let {
+            val [opponent, player] = round.split("\\s+".toRegex()).let {
                 val shape = it.first().toShape()
                 shape to shape.getShapeByCondition(it.last())
             }

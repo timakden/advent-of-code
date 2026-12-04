@@ -17,7 +17,7 @@ object Day04 {
     }
 
     fun part1(input: List<String>) = input.sumOf { str ->
-        val (first, second) = str.split(',').map { range ->
+        val [first, second] = str.split(',').map { range ->
             range.split('-').let { it.first().toInt()..it.last().toInt() }
         }
 
@@ -27,7 +27,7 @@ object Day04 {
     }
 
     fun part2(input: List<String>) = input.sumOf { str ->
-        val (first, second) = str.split(',').map { range ->
+        val [first, second] = str.split(',').map { range ->
             range.split('-').let { it.first().toInt()..it.last().toInt() }
         }
 

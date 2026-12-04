@@ -31,21 +31,21 @@ object Day08 {
                 val tree = trees[j]
                 if (i == 0 || j == 0 || i == lastRowIndex || j == lastColumnIndex) visibleTrees++
                 else {
-                    if (heights.filterKeys { it.x == i && it.y in (0..<j) }.all { it.value < tree }) {
+                    if (heights.filterKeys { (val x, val y) -> x == i && y in (0..<j) }.all { it.value < tree }) {
                         visibleTrees++
                         continue
                     }
-                    if (heights.filterKeys { it.x == i && it.y in (j + 1..lastColumnIndex) }
+                    if (heights.filterKeys { (val x, val y) -> x == i && y in (j + 1..lastColumnIndex) }
                             .all { it.value < tree }
                     ) {
                         visibleTrees++
                         continue
                     }
-                    if (heights.filterKeys { it.x in (0..<i) && it.y == j }.all { it.value < tree }) {
+                    if (heights.filterKeys { (val x, val y) -> x in (0..<i) && y == j }.all { it.value < tree }) {
                         visibleTrees++
                         continue
                     }
-                    if (heights.filterKeys { it.x in (i + 1..lastRowIndex) && it.y == j }
+                    if (heights.filterKeys { (val x, val y) -> x in (i + 1..lastRowIndex) && y == j }
                             .all { it.value < tree }
                     ) {
                         visibleTrees++
@@ -71,7 +71,7 @@ object Day08 {
             trees.forEachIndexed { j, tree ->
                 if (i == 0 || j == 0 || i == lastRowIndex || j == lastColumnIndex) scenicScores[Point(i, j)] = 0
                 else {
-                    val scoreLeft = kotlin.run {
+                    val scoreLeft = run {
                         var count = 0
                         for (k in j - 1 downTo 0) {
                             if (checkNotNull(heights[Point(i, k)]) < tree) count++
@@ -83,7 +83,7 @@ object Day08 {
                         count
                     }
 
-                    val scoreRight = kotlin.run {
+                    val scoreRight = run {
                         var count = 0
                         for (k in j + 1..lastColumnIndex) {
                             if (checkNotNull(heights[Point(i, k)]) < tree) count++
@@ -95,7 +95,7 @@ object Day08 {
                         count
                     }
 
-                    val scoreUp = kotlin.run {
+                    val scoreUp = run {
                         var count = 0
                         for (k in i - 1 downTo 0) {
                             if (checkNotNull(heights[Point(k, j)]) < tree) count++
@@ -107,7 +107,7 @@ object Day08 {
                         count
                     }
 
-                    val scoreDown = kotlin.run {
+                    val scoreDown = run {
                         var count = 0
                         for (k in i + 1..lastRowIndex) {
                             if (checkNotNull(heights[Point(k, j)]) < tree) count++

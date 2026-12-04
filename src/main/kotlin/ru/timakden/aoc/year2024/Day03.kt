@@ -38,7 +38,7 @@ object Day03 {
                 it.range to it.value
             }.toSortedMap { o1, o2 ->
                 o1.compareTo(o2)
-            }.forEach { (_, instruction) ->
+            }.forEach { [_, instruction] ->
                 if (instruction == "don't()") mulEnabled = false
                 else if (instruction == "do()") mulEnabled = true
                 else if (instruction.startsWith("mul") && mulEnabled) {

@@ -28,7 +28,7 @@ object Day09 {
         val visitedPositions = mutableSetOf<Point>().apply { add(Point(0, 0)) }
 
         input.forEach { instruction ->
-            val (direction, steps) = instruction.split(' ').let { it.first().toDirection() to it.last().toInt() }
+            val [direction, steps] = instruction.split(' ').let { it.first().toDirection() to it.last().toInt() }
 
             repeat(steps) {
                 rope[0] = moveHead(direction, rope.first())

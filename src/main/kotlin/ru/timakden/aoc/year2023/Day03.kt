@@ -22,13 +22,13 @@ object Day03 {
         input.forEachIndexed { row, s ->
             val numbers = digits.findAll(s)
                 .map { it.range to it.value.toInt() }
-                .filter { (range, _) ->
+                .filter { [range, _] ->
                     val adjacentCells = (range.first - 1..range.last + 1).flatMap {
                         listOf(row - 1 to it, row to it, row + 1 to it)
                     }
 
-                    adjacentCells.forEach { (x, y) ->
-                        runCatching {
+                    adjacentCells.forEach { [x, y] ->
+                        val _ = runCatching {
                             if (!input[x][y].isDigit() && input[x][y] != '.') return@filter true
                         }
                     }
@@ -52,7 +52,7 @@ object Day03 {
             val asteriskIndexes = s.mapIndexedNotNull { index: Int, c: Char -> if (c == '*') index else null }
 
             asteriskIndexes.forEach { index ->
-                val adjacentNumbers = numbersWithCoordinates.filterKeys { (x, range) ->
+                val adjacentNumbers = numbersWithCoordinates.filterKeys { [x, range] ->
                     x in row - 1..row + 1 && range.any { it in index - 1..index + 1 }
                 }
 
